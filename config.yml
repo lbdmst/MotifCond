@@ -1,0 +1,105 @@
+data:
+  har:
+    dataset_path: data/har
+    time_step: 128
+    num_classes: 6
+    channel: 9
+  
+  Tiselac:
+    dataset_path: data/Tiselac
+    time_step: 23
+    num_classes: 9
+    channel: 10
+  
+  FacesUCR:
+    dataset_path: data/FacesUCR
+    time_step: 131
+    num_classes: 14
+    channel: 1
+
+  sleep:
+    dataset_path: data/sleep
+    time_step: 3000
+    num_classes: 5
+    channel: 1
+
+  fault_a:
+    dataset_path: data/fault_a
+    time_step: 5120
+    num_classes: 3
+    channel: 1
+
+  electric:
+    dataset_path: data/electric
+    time_step: 96
+    num_classes: 7
+    channel: 1
+  
+  PenDigits:
+    dataset_path: data/PenDigits
+    time_step: 8
+    num_classes: 10
+    channel: 2
+
+  Wafer:
+    dataset_path: data/Wafer
+    time_step: 152
+    num_classes: 2
+    channel: 1
+
+  StarLightCurves:
+    dataset_path: data/StarLightCurves
+    time_step: 1024
+    num_classes: 3
+    channel: 1
+
+  TwoPatterns:
+    dataset_path: data/TwoPatterns
+    time_step: 128
+    num_classes: 4
+    channel: 1
+
+  Pedestrian:
+    dataset_path: data/Pedestrian
+    time_step: 24
+    num_classes: 82
+    channel: 1
+    
+  PhalangesOutlinesCorrect:
+    dataset_path: data/PhalangesOutlinesCorrect
+    time_step: 80
+    num_classes: 2
+    channel: 1
+
+  BasicMotions:
+    dataset_path: data/BasicMotions
+    time_step: 100
+    num_classes: 4
+    channel: 6
+  
+  AtrialFibrillation:
+    dataset_path: data/AtrialFibrillation
+    time_step: 640
+    num_classes: 3
+    channel: 2
+
+
+  ECG200:
+    dataset_path: data/ECG200
+    time_step: 96
+    num_classes: 2
+    channel: 1
+
+
+  ECG5000:
+    dataset_path: data/ECG5000
+    time_step: 140
+    num_classes: 5
+    channel: 1
+
+  Pedestrian:
+    dataset_path: data/Pedestrian
+    time_step: 24
+    num_classes: 82
+    channel: 1
+
