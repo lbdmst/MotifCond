@@ -146,17 +146,6 @@ bash scripts/motifcond/har.sh 1 2026 CNNBN,Transformer 3 5 har_spc5_test
 - `--motifcond 0`: run the SRe2L-style global feature matching baseline.
 - `--motifcond -1`: evaluate a random real subset selected by the teache flow.
 
-Useful execution flags:
-
-- `--synthesize_only 1`: generate and save synthetic data, then skip student evaluation.
-- `--use_pre_syn_data 1`: load existing synthetic data from `syn_data/`.
-- `--benchmark_skip_teacher 1`: evaluate existing synthetic data without loading/training a teacher.
-- `--teacher_only 1`: train/evaluate only the teacher.
-- `--num_eval N`: repeat student evaluation `N` times with different seeds.
-- `--eval_models CNNBN,Transformer`: evaluate the same synthetic set with multiple students.
-- `--run_suffix NAME`: isolate checkpoints, logs, and synthetic outputs for a run.
-- `--syn_run_suffix NAME`: load synthetic data from a specific previous run.
-- `--teacher_run_suffix NAME`: reuse a specific teacher checkpoint namespace.
 
 ## Prototype Parameters
 
@@ -166,13 +155,7 @@ Important MotifCond-specific arguments:
 - `--prototype_length_ratios`: comma-separated prototype lengths relative to sequence length.
 - `--prototype_lengths`: comma-separated absolute lengths; overrides ratios.
 - `--prototype_counts`: one count shared by all scales, or one count per scale.
-- `--prototype_trainable`: `1` to optimize prototypes, `0` to freeze after initialization.
 - `--prototype_similarity`: `neg_l2` or `dot`.
-- `--prototype_sharpness_min`, `--prototype_sharpness_max`: log-sum-exp pooling schedule.
-- `--lambda_global`: global BN feature matching weight.
-- `--lambda_local_start`, `--lambda_local_end`: scheduled local alignment weights.
-- `--lambda_shape`, `--lambda_div`: prototype regularization in teacher/student training.
-- `--lambda_shape_syn`: prototype-to-real-subsequence consistency during synthesis.
 
 ## Outputs
 
@@ -225,9 +208,6 @@ bash scripts/baselines/run_time_series_cond_dcddm.sh har 5 0
 bash scripts/baselines/run_time_series_cond_mtt.sh har 5 0
 ```
 
-These wrappers `cd` into the baseline paths encoded in each script, such as
-`DatasetCondensation` or `TimeSeriesCond`. Adjust the paths if your local
-checkout layout differs.
 
 ## Supported Models
 
@@ -243,17 +223,6 @@ checkout layout differs.
 - `VGG11`, `VGG11BN`, `VGG13`, `VGG13BN`, `VGG16`, `VGG19`
 - `ResNet18`, `ResNet18BN`, `ResNet34`, `ResNet50`, `ResNet101`, `ResNet152`
 
-For `CNNBN_`, architecture details are passed through `--dwnap`:
-
-```bash
-python main.py --model CNNBN_ --dwnap 3_64_BN_relu_maxpooling ...
-```
-
-For `--eval_models`, the compact architecture form is also accepted:
-
-```bash
-python main.py --eval_models CNNBN_3_64_BN_relu_maxpooling ...
-```
 
 
 ## Citation
